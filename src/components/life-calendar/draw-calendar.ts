@@ -1,8 +1,9 @@
+import { chapterColor, type CalendarColors } from '../../lib/calendar-colors.ts'
 import { weekState } from '../../lib/life-calendar.ts'
 import { CALENDAR_GUTTER, CALENDAR_HEADER, CELL_SIZE, type CalendarLayout, type CalendarView, type WeekItems } from '../../lib/life-calendar-model.ts'
 
 export type CalendarPalette = { background: string; foreground: string; muted: string; primary: string; focus: string; chapter: string; memory: string; font: string }
-export type CalendarScene = { layout: CalendarLayout; weeks: number[]; items: WeekItems[]; today: number; selected: number; showYears?: boolean; showMonths?: boolean }
+export type CalendarScene = { layout: CalendarLayout; weeks: number[]; items: WeekItems[]; today: number; selected: number; colors?: CalendarColors; showYears?: boolean; showMonths?: boolean }
 
 export function drawCalendar(context: CanvasRenderingContext2D, scene: CalendarScene, view: CalendarView, palette: CalendarPalette, width: number, height: number, focused: boolean) {
   const { layout, weeks, items, today, selected, showYears = true, showMonths = true } = scene
@@ -23,19 +24,22 @@ export function drawCalendar(context: CanvasRenderingContext2D, scene: CalendarS
       const screenX = CALENDAR_GUTTER + view.x + cell.x * view.zoom
       if (screenX + CELL_SIZE * view.zoom < CALENDAR_GUTTER || screenX > width) continue
       const state = weekState(weeks[index], today)
-      const hasChapter = items[index].chapters.length > 0
-      const hasMemory = items[index].memories.length > 0
+      const entry = items[index]
+      const colors = scene.colors
+      const bands = colors ? [
+        ...entry.chapters.map(chapter => chapterColor(chapter.id, colors)),
+        ...new Set(entry.memories.map(memory => colors.types[memory.kind])),
+        ...(entry.achievements?.length ? [colors.types.achievement] : []),
+        ...(entry.targets?.length ? [colors.types.target] : []),
+      ] : [...(entry.chapters.length ? [palette.chapter] : []), ...(entry.memories.length ? [palette.memory] : [])]
       const square = () => { context.beginPath(); context.roundRect(cell.x, cell.y, CELL_SIZE, CELL_SIZE, 2) }
       square()
-      if (hasChapter || hasMemory) {
-        // A diagonal split retains both event types, including outlined future weeks.
+      if (bands.length) {
         context.save(); context.clip()
-        context.fillStyle = hasChapter ? palette.chapter : palette.memory
-        context.fillRect(cell.x, cell.y, CELL_SIZE, CELL_SIZE)
-        if (hasChapter && hasMemory) {
-          context.fillStyle = palette.memory
-          context.beginPath(); context.moveTo(cell.x + CELL_SIZE, cell.y); context.lineTo(cell.x + CELL_SIZE, cell.y + CELL_SIZE); context.lineTo(cell.x, cell.y + CELL_SIZE); context.closePath(); context.fill()
-        }
+        bands.forEach((color, band) => {
+          context.fillStyle = color
+          context.fillRect(cell.x + band * CELL_SIZE / bands.length, cell.y, CELL_SIZE / bands.length + 0.1, CELL_SIZE)
+        })
         if (state === 'future') {
           context.fillStyle = palette.background
           context.beginPath(); context.roundRect(cell.x + 1.3, cell.y + 1.3, CELL_SIZE - 2.6, CELL_SIZE - 2.6, 1); context.fill()

@@ -1,7 +1,7 @@
-import type { Chapter, Memory } from '../types/database'
-import { calendarDay } from './life-calendar.ts'
+import type { Chapter, Goal, Memory } from '../types/database'
+import { calendarDay, localDate } from './life-calendar.ts'
 
-export type WeekItems = { chapters: Chapter[]; memories: Memory[] }
+export type WeekItems = { chapters: Chapter[]; memories: Memory[]; achievements: Goal[]; targets: Goal[] }
 export type CalendarCell = { index: number; row: number; column: number; month: number; x: number; y: number }
 export type CalendarRow = { group: number; y: number; indices: number[] }
 export type CalendarGroup = { index: number; y: number; label: string; decade: boolean; indices: number[]; months: { x: number; label: string }[] }
@@ -20,8 +20,8 @@ export const CALENDAR_HEADER = 32
 export const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 /** Membership uses the real seven-day interval, including both chapter endpoints. */
-export function indexWeekItems(weeks: number[], chapters: Chapter[], memories: Memory[], today: number): WeekItems[] {
-  const items = weeks.map(() => ({ chapters: [] as Chapter[], memories: [] as Memory[] }))
+export function indexWeekItems(weeks: number[], chapters: Chapter[], memories: Memory[], today: number, goals: Goal[] = []): WeekItems[] {
+  const items = weeks.map(() => ({ chapters: [] as Chapter[], memories: [] as Memory[], achievements: [] as Goal[], targets: [] as Goal[] }))
   if (!weeks.length) return items
   for (const chapter of chapters) {
     const start = chapter.start_date ? calendarDay(chapter.start_date) : null
@@ -39,6 +39,15 @@ export function indexWeekItems(weeks: number[], chapters: Chapter[], memories: M
     if (day === null) continue
     const index = Math.floor((day - weeks[0]) / 7)
     if (index >= 0 && index < weeks.length) items[index].memories.push(memory)
+  }
+  for (const goal of goals) {
+    const completed = goal.status === 'completed'
+    const date = completed && goal.completed_at ? new Date(goal.completed_at) : null
+    const value = completed ? (date && !Number.isNaN(date.getTime()) ? localDate(date) : null) : goal.status === 'abandoned' ? null : goal.target_date
+    const day = value ? calendarDay(value) : null
+    if (day === null) continue
+    const index = Math.floor((day - weeks[0]) / 7)
+    if (index >= 0 && index < weeks.length) items[index][completed ? 'achievements' : 'targets'].push(goal)
   }
   return items
 }

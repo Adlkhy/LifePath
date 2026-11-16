@@ -2,7 +2,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-do
 import { lazy, Suspense, useEffect } from 'react'
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireAuth } from './auth/RequireAuth'
-import { AuthForm } from './components/auth/AuthForm'
+const AuthForm = lazy(() => import('./components/auth/AuthForm').then((module) => ({ default: module.AuthForm })))
 import { FeedbackProvider } from './components/shared/FeedbackProvider'
 import { AuthCallbackPage } from './pages/AuthCallbackPage'
 import { HomePage } from './pages/HomePage'

@@ -12,7 +12,10 @@ export const chaptersRepository = {
     return unwrap('List chapters', await supabase.from('chapters').select('*').order('sort_order').order('id').range(offset, offset + 99))
   },
   listAll() {
-    return collectPages((offset) => chaptersRepository.list(offset))
+    return collectPages(async (offset) => {
+      const response = await supabase.from('chapters').select('*', { count: 'exact' }).order('sort_order').order('id').range(offset, offset + 999)
+      return { rows: unwrap('List chapters', response), total: response.count }
+    })
   },
   async reorder(ids: string[]) {
     const { error } = await supabase.rpc('reorder_chapters', { ordered_ids: ids })

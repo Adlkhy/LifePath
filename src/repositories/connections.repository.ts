@@ -10,7 +10,10 @@ export const connectionsRepository = {
     return unwrap('List connections', await supabase.from('goal_connections').select('*').order('created_at').order('id').range(offset, offset + 99))
   },
   listAll() {
-    return collectPages((offset) => connectionsRepository.list(offset))
+    return collectPages(async (offset) => {
+      const response = await supabase.from('goal_connections').select('*', { count: 'exact' }).order('created_at').order('id').range(offset, offset + 999)
+      return { rows: unwrap('List connections', response), total: response.count }
+    })
   },
   async get(id: string) {
     return unwrap('Get connection', await supabase.from('goal_connections').select('*').eq('id', id).single())

@@ -9,7 +9,10 @@ export type UpdateGoal = Partial<CreateGoal>
 
 export const goalsRepository = {
   listAll() {
-    return collectPages((offset) => goalsRepository.list({ offset, limit: 100 }))
+    return collectPages(async (offset) => {
+      const response = await supabase.from('goals').select('*', { count: 'exact' }).order('created_at', { ascending: false }).order('id').range(offset, offset + 999)
+      return { rows: unwrap('List goals', response), total: response.count }
+    })
   },
   async list(filters: { chapterId?: string; status?: GoalStatus; type?: GoalType; offset?: number; limit?: number } = {}) {
     let query = supabase.from('goals').select('*').order('created_at', { ascending: false }).order('id')

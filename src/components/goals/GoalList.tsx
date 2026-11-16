@@ -13,11 +13,11 @@ import { GoalProgress } from './GoalProgress'
 function GoalCard({ goal, progress, parent }: { goal: Goal; progress: GoalProgression; parent?: Goal }) {
   const ref = useProgressionAnimation<HTMLLIElement>(goal.status, progress.locked, goal.type)
   const overdue = goal.target_date && goal.target_date < todayKey() && !['completed', 'abandoned'].includes(goal.status)
-  return <li ref={ref} className="min-w-0 rounded-lg"><MotionCard data-goal-type={goal.type} className="goal-card h-full min-w-0 space-y-3 rounded-lg border bg-card text-card-foreground">
+  return <li ref={ref} className="min-w-0 rounded-lg"><MotionCard data-goal-type={goal.type} className="goal-card relative h-full min-w-0 space-y-3 rounded-lg border bg-card text-card-foreground">
     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground"><span className="goal-type">{label(goal.type)}</span><ProgressionBadge status={goal.status} locked={progress.locked} /></div>
-    <h3 className="wrap-break-word font-semibold"><Link className="underline-offset-4 hover:underline" to={`/app/goals/${goal.id}`}>{goal.title}</Link></h3>
+    <h3 className="wrap-break-word font-semibold"><Link className="underline-offset-4 after:absolute after:inset-0 after:rounded-lg hover:underline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring" to={`/app/goals/${goal.id}`}>{goal.title}</Link></h3>
     {goal.type === 'quest' && <DifficultyBadge difficulty={goal.difficulty} />}
-    {parent && <p className="wrap-break-word text-sm text-muted-foreground">Part of <Link className="underline" to={`/app/goals/${parent.id}`}>{parent.title}</Link></p>}
+    {parent && <p className="wrap-break-word text-sm text-muted-foreground">Part of <Link className="relative z-10 underline" to={`/app/goals/${parent.id}`}>{parent.title}</Link></p>}
     {goal.target_date && <p className={overdue ? 'text-sm text-destructive' : 'text-sm text-muted-foreground'}>{overdue ? 'Overdue · ' : 'Due '}{dateLabel(goal.target_date)}</p>}
     {progress.total > 0 && <div className="space-y-1"><p className="text-sm">{progress.completed} of {progress.total} direct steps complete</p><GoalProgress completed={progress.completed} total={progress.total} label={`${goal.title}: direct child completion`} /></div>}
     {progress.locked > 0 && <p className="wrap-break-word text-sm text-muted-foreground">{goal.status === 'completed' ? 'Unmet prerequisites' : 'Waiting on'}: {progress.unmet.map((item) => item.title).join(', ')}</p>}

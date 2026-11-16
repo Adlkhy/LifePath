@@ -4,7 +4,6 @@ import { useAuth } from '../../hooks/use-auth'
 import { authService } from '../../services/auth.service'
 import { errorMessage } from '../../lib/data-error'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { BlueRibbon, BrandMark, Sticker } from '../shared/Brand'
 import { Button } from '../ui/button'
 import { Input } from '../ui/form-controls'
 
@@ -45,9 +44,9 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
 
   return (
     <main className="public-theme auth-page">
-      <Link to="/" className="brand-link" aria-label="Lifepath home"><BrandMark /><span>lifepath</span></Link>
+      <Link to="/" className="brand-link" aria-label="Lifepath home"><span>lifepath</span></Link>
       <div className="auth-layout">
-      <div className="auth-poster"><BlueRibbon className="auth-ribbon" /><Sticker kind={signingUp ? 'star' : 'arrow'} /><h1 className="display-type">{signingUp ? <>A FRESH<br />CHAPTER.</> : <>HELLO,<br />YOU.</>}</h1><p>{signingUp ? 'Every good story starts somewhere. Let’s make this one yours.' : 'Your dreams, plans, and little wins. All right where you left them.'}</p></div>
+      <div className="auth-poster"><h1 className="display-type">{signingUp ? <>A FRESH<br />CHAPTER.</> : <>HELLO,<br />YOU.</>}</h1><p>{signingUp ? 'Every good story starts somewhere. Let’s make this one yours.' : 'Your dreams, plans, and little wins. All right where you left them.'}</p></div>
       <section className="auth-card space-y-6" aria-labelledby="auth-heading">
       <h2 id="auth-heading">{signingUp ? 'Start your Lifepath' : 'Welcome back.'}</h2>
       <p>{signingUp ? 'A little direction for your next adventure.' : 'Sign in and pick up your next chapter.'}</p>

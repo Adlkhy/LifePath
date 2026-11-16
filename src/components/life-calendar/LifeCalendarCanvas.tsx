@@ -1,3 +1,4 @@
+import type { CalendarColors } from '../../lib/calendar-colors'
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { LocateFixed, Maximize2, Minus, Plus } from 'lucide-react'
 import { Button } from '../ui/button'
@@ -5,11 +6,11 @@ import { formatWeekRange } from '../../lib/life-calendar'
 import { WEEKS_PER_GROUP, CALENDAR_GUTTER, CALENDAR_HEADER, CELL_SIZE, calendarLayout, clampView, hitWeek, navigateWeek, type CalendarView, type WeekItems } from '../../lib/life-calendar-model'
 import { drawCalendar, type CalendarPalette, type CalendarScene } from './draw-calendar'
 
-type Props = { weeks: number[]; items: WeekItems[]; today: number; selected: number; onSelect: (index: number) => void }
+type Props = { colors: CalendarColors; weeks: number[]; items: WeekItems[]; today: number; selected: number; onSelect: (index: number) => void }
 type Pointer = { x: number; y: number; startX: number; startY: number }
 type Controls = { redraw: () => void; zoom: (factor: number, x?: number, y?: number) => void; fit: () => void; reveal: (index: number, center?: boolean) => void }
 
-export function LifeCalendarCanvas({ weeks, items, today, selected, onSelect }: Props) {
+export function LifeCalendarCanvas({ colors, weeks, items, today, selected, onSelect }: Props) {
   const [labels, setLabels] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('lifepath-calendar-labels') ?? '{}')
@@ -19,7 +20,7 @@ export function LifeCalendarCanvas({ weeks, items, today, selected, onSelect }: 
   const layout = useMemo(() => calendarLayout(weeks), [weeks])
   const host = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const scene = useRef<CalendarScene>({ layout, weeks, items, today, selected, showYears: labels.years, showMonths: labels.months })
+  const scene = useRef<CalendarScene>({ colors, layout, weeks, items, today, selected, showYears: labels.years, showMonths: labels.months })
   const selection = useRef(selected)
   const view = useRef<CalendarView>({ x: 0, y: 0, zoom: 1 })
   const focused = useRef(false)
@@ -29,10 +30,10 @@ export function LifeCalendarCanvas({ weeks, items, today, selected, onSelect }: 
   const id = useId()
 
   useEffect(() => {
-    scene.current = { layout, weeks, items, today, selected, showYears: labels.years, showMonths: labels.months }
+    scene.current = { colors, layout, weeks, items, today, selected, showYears: labels.years, showMonths: labels.months }
     selection.current = selected
     controls.current?.redraw()
-  }, [layout, weeks, items, today, selected, labels])
+  }, [layout, weeks, items, today, selected, labels, colors])
 
   useEffect(() => {
     try { localStorage.setItem('lifepath-calendar-labels', JSON.stringify(labels)) } catch { /* The toggles still work when storage is unavailable. */ }
@@ -189,9 +190,9 @@ export function LifeCalendarCanvas({ weeks, items, today, selected, onSelect }: 
   const cell = layout.cells[selected]
   return <div className="min-w-0 space-y-3">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-4 text-xs text-muted-foreground" aria-label="Calendar colors">
-        <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="life-calendar-chapter size-2.5 rounded-xs bg-current" />Chapters</span>
-        <span className="inline-flex items-center gap-1.5"><span aria-hidden="true" className="life-calendar-memory size-2.5 rounded-xs bg-current" />Memories</span>
+      <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground" aria-label="Calendar colors">
+        <span>Chapters: individual colors</span>
+        {Object.entries(colors.types).map(([type, color]) => <span key={type} className="inline-flex items-center gap-1.5 capitalize"><span aria-hidden="true" className="size-2.5 rounded-xs" style={{ backgroundColor: color }} />{{ memory: 'Memories', reflection: 'Reflections', achievement: 'Achievements', target: 'Goal dates' }[type]}</span>)}
       </div>
       <div className="flex flex-wrap items-center gap-1" aria-label="Calendar view controls">
         <Button variant="outline" className="px-3 py-2 aria-pressed:bg-accent aria-pressed:text-accent-foreground" aria-label="Show year labels" aria-pressed={labels.years} onClick={() => setLabels(current => ({ ...current, years: !current.years }))}>Years</Button>

@@ -34,7 +34,7 @@ export function GoalDetailPage() {
     if (await mutation.run(() => goalsRepository.remove(goal!.id))) { refresh(); navigate('/app/goals', { replace: true }) }
   }
   return <>
-    <Link className="text-sm underline" to="/app/goals">All goals</Link>
+    <Button variant="outline" onClick={() => { if (window.history.state?.idx > 0) navigate(-1); else navigate('/app/goals', { replace: true }) }}>← Back</Button>
     <PageHeading title={goal.title} description={`${label(goal.type)} · ${label(goal.status)}`}><Button variant="outline" render={<Link to={`/app/goals/${goal.id}/edit`} />}>Edit goal</Button></PageHeading>
     <div className="flex flex-wrap gap-2" aria-label="Change goal status">
       {goal.status !== 'completed' && <Button disabled={mutation.busy} onClick={() => void status('completed')}>Complete</Button>}

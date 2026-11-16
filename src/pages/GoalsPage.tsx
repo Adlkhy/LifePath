@@ -14,7 +14,7 @@ export function GoalsPage() {
   const [status, setStatus] = useState('')
   const [chapter, setChapter] = useState('')
   const [difficulty, setDifficulty] = useState<DifficultyFilter>('')
-  const visible = goals.filter((goal) => matchesDifficulty(goal, difficulty) && goal.title.toLocaleLowerCase().includes(search.toLocaleLowerCase()) && (!type || goal.type === type) && (!status || goal.status === status) && (!chapter || (chapter === 'none' ? !goal.chapter_id : goal.chapter_id === chapter)))
+  const visible = goals.filter((goal) => matchesDifficulty(goal, difficulty) && goal.title.toLocaleLowerCase().includes(search.toLocaleLowerCase()) && (!type || goal.type === type) && (!status || goal.status === status) && (!chapter || (chapter === 'none' ? !goal.chapter_id : goal.chapter_id === chapter))).sort((a, b) => Number(a.status === 'completed') - Number(b.status === 'completed'))
   return <>
     <PageHeading title="Goals & steps" description="Visions, milestones, and everyday quests."><Button render={<Link to="/app/goals/new" />}>New goal</Button></PageHeading>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
