@@ -12,8 +12,8 @@ export function PageHeading({
   return (
     <header className="page-heading">
       <div className="min-w-0">
-        <div className="flex items-center gap-4">
-          <h1 className="min-w-0 wrap-break-word">{title}</h1>
+        <div className="flex items-center">
+          <h1 className="tracking-normal">{title}</h1>
         </div>
         {description && <p className="text-muted-foreground">{description}</p>}
       </div>

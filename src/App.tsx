@@ -5,7 +5,7 @@ import { RequireAuth } from './auth/RequireAuth'
 const AuthForm = lazy(() => import('./components/auth/AuthForm').then((module) => ({ default: module.AuthForm })))
 import { FeedbackProvider } from './components/shared/FeedbackProvider'
 import { AuthCallbackPage } from './pages/AuthCallbackPage'
-import { HomePage } from './pages/HomePage'
+import LifepathLandingPage  from './pages/LifepathLandingPage'
 
 const AppLayout = lazy(() => import('./components/layout/AppLayout').then((module) => ({ default: module.AppLayout })))
 const FocusPage = lazy(() => import('./pages/FocusPage').then((module) => ({ default: module.FocusPage })))
@@ -43,7 +43,7 @@ function App() {
         <FeedbackProvider>
         <Suspense fallback={<p role="status" className="p-6">Loading page…</p>}>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<LifepathLandingPage />} />
           <Route path="/sign-in" element={<AuthForm key="sign-in" mode="sign-in" />} />
           <Route path="/sign-up" element={<AuthForm key="sign-up" mode="sign-up" />} />
           <Route path="/auth/callback" element={<AuthCallbackPage />} />
