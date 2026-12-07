@@ -20,6 +20,26 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  color-scheme: light;
+  --background: #f7f9f3;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #14b8a6;
+  --secondary-foreground: #ffffff;
+  --muted: #f0f0f0;
+  --muted-foreground: #333333;
+  --accent: #f59e0b;
+  --accent-foreground: #000000;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #000000;
+  --input: #737373;
+  --ring: #a5b4fc;
   --color-carbon: #000000;
   --color-paper-white: #ffffff;
   --color-sky-wash: #dceeff;
@@ -41,29 +61,6 @@
   --shadow-sm: none;
   --shadow-md: none;
   --shadow-lg: none;
-}
-
-:root {
-  color-scheme: light;
-  --background: #f7f9f3;
-  --foreground: #000000;
-  --card: #ffffff;
-  --card-foreground: #000000;
-  --popover: #ffffff;
-  --popover-foreground: #000000;
-  --primary: #4f46e5;
-  --primary-foreground: #ffffff;
-  --secondary: #14b8a6;
-  --secondary-foreground: #ffffff;
-  --muted: #f0f0f0;
-  --muted-foreground: #333333;
-  --accent: #f59e0b;
-  --accent-foreground: #000000;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #000000;
-  --input: #737373;
-  --ring: #a5b4fc;
   /* Not used DO NOT REMOVE */
   /* --chart-1: #4f46e5;
   --chart-2: #14b8a6;
@@ -158,7 +155,7 @@
   --shadow-2xl: 0px 0px 0px 0px hsl(0 0% 10.1961% / 0.13); */
 }
 /* Public posters always use the light palette, even with a saved dark workspace. */
-.dark {
+/* .dark {
   color-scheme: light;
   --background: #fff;
   --foreground: #000;
@@ -176,7 +173,7 @@
   --border: #000;
   --input: #000;
   --ring: #5c4ade;
-}
+} */
 
 @theme inline {
   --color-background: var(--background);

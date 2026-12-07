@@ -263,8 +263,8 @@ export default function LifepathLandingPage() {
             <a href="/app" className="mt-7 inline-flex items-center gap-2 text-sm font-extrabold text-[#325A49] transition-all hover:gap-3">Explore your life map <ArrowUpRight className="h-4 w-4" /></a>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {areas.map((area, index) => (
-              <article key={area.title} className={`rounded-3xl border border-[#DFEAE3] bg-white p-5 transition-transform hover:-translate-y-1 ${index === 0 ? "sm:translate-y-5" : ""} ${index === 3 ? "sm:translate-y-5" : ""}`}>
+            {areas.map((area) => (
+              <article key={area.title} className="rounded-3xl border border-[#DFEAE3] bg-white p-5 hover:border-[#18334A] hover:shadow-[3px_3px_0_#18334A] transition-all sm:p-6">
                 <div className="flex items-center justify-start gap-3">
                 <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#F1F7F2] text-2xl">{area.icon}</div>
                 <h3 className="text-lg font-black font-comic tracking-tight">{area.title}</h3>

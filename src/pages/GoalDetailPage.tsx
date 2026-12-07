@@ -108,7 +108,8 @@ export function GoalDetailPage() {
         )}
         {!["completed", "abandoned"].includes(goal.status) && (
           <Button
-            variant="outline"
+            variant="destructive"
+            className="hover:bg-destructive hover:text-destructive-foreground"
             disabled={mutation.busy}
             onClick={() => void status("abandoned")}
           >
